@@ -101,3 +101,23 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
 });
+
+// Mockup conversación WhatsApp: entrada escalonada al entrar en pantalla
+(function () {
+    var root = document.querySelector(".emogo-chat");
+    if (!root) return;
+    root.classList.add("is-js");
+    if (!("IntersectionObserver" in window)) {
+        root.classList.add("is-played");
+        return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+            if (e.isIntersecting) {
+                root.classList.add("is-played");
+                io.disconnect();
+            }
+        });
+    }, { threshold: 0.35 });
+    io.observe(root);
+})();
